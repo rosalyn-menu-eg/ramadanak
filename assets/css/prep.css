@@ -45,3 +45,13 @@
 .prepstagenum{font-size:.8rem;color:#8a7a56;font-weight:700}
 .prepstagetxt b{display:block;font-size:.95rem}
 .prepstagetxt small{font-size:.76rem;color:#6b6b6b}
+
+/* رسايل الصلح */
+.rec .recchips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.recchip{border:1px solid rgba(16,60,48,.16);background:#fff;color:var(--ink);font:inherit;font-size:.84em;padding:7px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.recchip[aria-pressed="true"]{background:var(--green,#103C30);color:#fff;border-color:var(--green,#103C30)}
+.recmsg{border:1px solid rgba(16,60,48,.1);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.recname{margin:0 0 6px;font-size:.78em;color:var(--muted,#6b7a72);font-weight:600}
+.rectext{margin:0 0 10px;font-size:.95em;line-height:1.9}
+.recrow{display:flex;gap:8px;flex-wrap:wrap}
+.recinput{width:100%;font:inherit;font-size:.95em;line-height:1.9;padding:10px;border-radius:12px;border:1px solid rgba(16,60,48,.2);margin-bottom:10px;resize:vertical;background:#fff;color:var(--ink)}
