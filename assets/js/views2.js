@@ -3,6 +3,7 @@ import * as S from './store.js';
 import { icon, treeSVG, crescentOrb } from './icons.js';
 import { HABITS_DEFAULT, KINDNESS, KINDNESS_CATS, JOURNAL_Q, MOODS } from './data.js';
 import { esc, toast, openSheet, closeSheet } from './ui.js';
+import { mountReader } from './quran-reader.js';
 
 const dayBtn = (k, label, on, has) => `<button data-day="${k}" aria-current="${on}" class="${has ? 'has' : ''}">${label}</button>`;
 
@@ -11,6 +12,18 @@ const dayBtn = (k, label, on, has) => `<button data-day="${k}" aria-current="${o
 export function renderQuran(root, repaint) {
   const k = S.dateKey();
   const s = S.get();
+  const mode = s.flags.mushafMode || 'plan';
+  if (mode === 'read') {
+    root.innerHTML = `<div class="wrap" style="padding-top:20px">
+      <div class="seg" style="margin-bottom:14px">
+        <button data-mode="plan" aria-pressed="false">خطتي</button>
+        <button data-mode="read" aria-pressed="true">المصحف</button>
+      </div>
+      <div id="readerHost"></div></div>`;
+    root.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => { s.flags.mushafMode = b.dataset.mode; S.save(); repaint(); }));
+    mountReader(root.querySelector('#readerHost'), repaint);
+    return;
+  }
   const q = S.quranTodayRange(k);
   const read = s.quran.read[k] || 0;
   const total = S.quranTotalRead();
@@ -18,7 +31,11 @@ export function renderQuran(root, repaint) {
 
   root.innerHTML = `
   <div class="wrap" style="padding-top:20px">
-    <h1 style="font-size:1.5rem;margin-bottom:14px">المصحف</h1>
+    <h1 style="font-size:1.5rem;margin-bottom:10px">المصحف</h1>
+    <div class="seg" style="margin-bottom:14px">
+      <button data-mode="plan" aria-pressed="true">خطتي</button>
+      <button data-mode="read" aria-pressed="false">المصحف</button>
+    </div>
     <div class="card quran-hero">
       <div class="txt">
         <p class="eyebrow">ورد النهارده</p>
@@ -44,9 +61,9 @@ export function renderQuran(root, repaint) {
     </div>
 
     <div class="card pad" style="margin-top:16px">
-      <p class="eyebrow">قيد التطوير</p>
       <h2 style="font-size:1.05rem;margin:4px 0 6px">المصحف الكامل جوه التطبيق</h2>
-      <p class="sub" style="margin:0;font-size:.9em">قراءة الـ١١٤ سورة بالنص العثماني، بالسورة أو الجزء أو الصفحة، مع علامة آخر موضع و Bookmarks. محتاجة نص من مصدر مرخّص (زي Tanzil) ومراجعة قبل النشر — عشان كده مش موجودة في النسخة دي.</p>
+      <p class="sub" style="margin:0 0 10px;font-size:.9em">النص العثماني كامل من Tanzil (CC BY 3.0)، ١١٤ سورة، مع حفظ آخر موضع وتكبير الخط.</p>
+      <button class="btn sm" id="goRead">${icon('book', 16)} افتح المصحف</button>
     </div>
 
     <div class="card pad" style="margin-top:16px">
@@ -78,6 +95,7 @@ export function renderQuran(root, repaint) {
     </div>
   </div>`;
 
+  root.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => { S.get().flags.mushafMode = b.dataset.mode; S.save(); repaint(); }));
   root.querySelector('#qPlus').onclick = () => { S.setQuranRead(k, (S.get().quran.read[k] || 0) + 1); repaint(); };
   root.querySelector('#qMinus').onclick = () => { S.setQuranRead(k, Math.max(0, (S.get().quran.read[k] || 0) - 1)); repaint(); };
   root.querySelector('#qDone').onclick = () => { S.setQuranRead(k, q.daily); toast('تسجّل الورد. جزاك الله خير 🌿'); repaint(); };
@@ -89,6 +107,8 @@ export function renderQuran(root, repaint) {
   }));
   const cu = root.querySelector('#qCustom');
   if (cu) cu.onchange = () => { S.get().quran.custom = Math.max(1, Number(cu.value) || 4); S.save(); repaint(); };
+  const gr = root.querySelector('#goRead');
+  if (gr) gr.onclick = () => { S.get().flags.mushafMode = 'read'; S.save(); repaint(); };
   root.querySelectorAll('[data-day]').forEach((b) => (b.onclick = () => {
     const dk = b.dataset.day;
     openSheet(`<h2>${S.gregorianLabel(dk)}</h2><p class="sub">${S.hijriLabel(dk)}</p>
