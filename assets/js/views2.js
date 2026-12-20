@@ -73,7 +73,7 @@ export function renderQuran(root, repaint) {
     </div>
 
     <a class="qpp" href="#pages" aria-label="افتح المصحف">
-      <img src="assets/img/quran-stand.webp" alt="مصحف مفتوح على رحل خشبي" width="1000" height="625" loading="lazy">
+      <img src="assets/img/quran-stand-closed.webp" alt="مصحف مقفول على حامل خشبي" width="820" height="820" loading="lazy">
       <span class="qppfade"></span>
       <span class="qppcta">افتح المصحف</span>
     </a>
