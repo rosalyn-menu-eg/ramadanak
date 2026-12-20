@@ -10,6 +10,7 @@ import { renderAdhkar, renderTasbih } from './adhkar.js';
 import { renderPages } from './mushaf-pages.js';
 import { renderQibla, renderImsakiya } from './qibla-imsakiya.js';
 import { mountPrepHome, renderPrepPage } from './prep.js';
+import { renderLastNights, renderEid, renderKnowledge } from './season.js';
 
 const NAV = [
   { id: 'home', t: 'الرئيسية', i: 'home' },
@@ -31,6 +32,9 @@ const ALL = [
   { id: 'adhkar', t: 'الأذكار', i: 'pray', tab: 'worship' },
   { id: 'tasbih', t: 'المسبحة', i: 'heart', tab: 'worship' },
   { id: 'prep', t: 'الاستعداد لرمضان', i: 'moon', tab: 'home' },
+  { id: 'lastnights', t: 'العشر الأواخر', i: 'moon', tab: 'home' },
+  { id: 'eid', t: 'العيد', i: 'sun', tab: 'home' },
+  { id: 'knowledge', t: 'مكتبة المعرفة', i: 'bulb', tab: 'more' },
   { id: 'qibla', t: 'القبلة', i: 'pray', tab: 'worship' },
   { id: 'imsakiya', t: 'الإمساكية', i: 'list', tab: 'worship' },
   { id: 'journey', t: 'رحلتي', i: 'tree', tab: 'more' },
@@ -131,6 +135,9 @@ function route() {
   else if (view === 'imsakiya') renderImsakiya(root, repaint);
   else if (view === 'journey') V.renderJourney(root, repaint);
   else if (view === 'more') renderMore(root);
+  else if (view === 'lastnights') renderLastNights(root);
+  else if (view === 'eid') renderEid(root);
+  else if (view === 'knowledge') renderKnowledge(root);
   else if (view === 'sources') renderSources(root);
   else if (view === 'settings') renderSettings(root);
   window.scrollTo({ top: 0 });
@@ -188,6 +195,9 @@ function renderWorship(root) {
 
 function renderMore(root) {
   const items = [
+    { id: 'lastnights', t: 'العشر الأواخر', d: 'خطة الليالي الوترية', i: 'moon' },
+    { id: 'eid', t: 'العيد', d: 'قايمة العيد وملخص رحلتك', i: 'sun' },
+    { id: 'knowledge', t: 'مكتبة المعرفة', d: 'نصائح عملية وعادات', i: 'bulb' },
     { id: 'journey', t: 'رحلتي', d: 'شجرتك وإحصاءاتك', i: 'tree' },
     { id: 'sources', t: 'المصادر والتحقق', d: 'كل محتوى ديني ومصدره', i: 'eye' },
     { id: 'settings', t: 'الإعدادات', d: 'المدينة، المواقيت، البيانات', i: 'gear' },
