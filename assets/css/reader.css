@@ -1,0 +1,18 @@
+/* ستايلات قارئ المصحف */
+.seg { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 8px 18px; border-radius: 999px; min-height: 40px; font-weight: 600; color: var(--mute); }
+.seg button[aria-pressed='true'] { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+.surahs { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sura { display: grid; grid-template-columns: 34px 1fr; gap: 2px 8px; text-align: start; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--card); min-height: var(--tap); }
+.sura .num { grid-row: span 2; width: 30px; height: 30px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-size: .8em; color: var(--gold-ink); font-weight: 700; }
+.sura .nm { font-weight: 600; font-size: .98em; }
+.sura .meta { font-size: .74em; color: var(--mute); }
+.reader-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.reader-tools { display: flex; gap: 4px; }
+.reader-tools .btn.icon { width: 42px; height: 42px; }
+.bism { text-align: center; font-family: 'El Messiri', serif; font-size: 1.25em; color: var(--gold-ink); margin: 10px 0 18px; }
+.verses { font-family: 'El Messiri', 'IBM Plex Sans Arabic', serif; }
+.ayah { margin: 0 0 .55em; padding: 6px 8px; border-radius: 10px; }
+.ayah.marked { background: color-mix(in srgb, var(--gold) 18%, transparent); }
+.ayah .num { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; border: 1px solid var(--gold); color: var(--gold-ink); font-size: .5em; font-family: 'IBM Plex Sans Arabic'; margin-inline-start: 6px; vertical-align: middle; }
+.reader-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
