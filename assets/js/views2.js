@@ -5,6 +5,15 @@ import { HABITS_DEFAULT, KINDNESS, KINDNESS_CATS, JOURNAL_Q, MOODS } from './dat
 import { esc, toast, openSheet, closeSheet } from './ui.js';
 import { mountReader } from './quran-reader.js';
 
+function ensureCardCSS() {
+  if (document.getElementById('cardsCSS')) return;
+  const l = document.createElement('link');
+  l.id = 'cardsCSS';
+  l.rel = 'stylesheet';
+  l.href = 'assets/css/cards.css';
+  document.head.appendChild(l);
+}
+
 function ensureReaderCSS() {
   if (document.getElementById('readerCSS')) return;
   const l = document.createElement('link');
@@ -20,6 +29,7 @@ const dayBtn = (k, label, on, has) => `<button data-day="${k}" aria-current="${o
 
 export function renderQuran(root, repaint) {
   ensureReaderCSS();
+  ensureCardCSS();
   const k = S.dateKey();
   const s = S.get();
   const mode = s.flags.mushafMode || 'plan';
@@ -60,8 +70,14 @@ export function renderQuran(root, repaint) {
           <button class="btn sm" id="qDone">${icon('check', 16)} خلصت وردي</button>
         </div>
       </div>
-      <img src="assets/img/mushaf-page.webp" alt="صفحة ١ من مصحف المدينة — سورة الفاتحة" width="640" height="1280" loading="lazy" style="width:100%!important;height:260px!important;object-fit:contain!important;background:#fdfaf1;border-top:1px solid rgba(16,60,48,.10)">
     </div>
+
+    <a class="qpp" href="#pages" aria-label="افتح المصحف على صفحات مصحف المدينة">
+      <img src="assets/img/mushaf-page.webp" alt="صفحة ١ من مصحف المدينة — سورة الفاتحة" width="640" height="1280" loading="lazy">
+      <span class="qppcap">صفحة مصحف حقيقية</span>
+      <span class="qppfade"></span>
+      <span class="qppcta">افتح المصحف</span>
+    </a>
 
     <div class="card pad" style="margin-top:16px">
       <p class="eyebrow">تقدّمك</p>
