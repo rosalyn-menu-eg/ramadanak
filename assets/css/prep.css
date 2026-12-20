@@ -1,0 +1,28 @@
+/* الاستعداد لرمضان */
+.prep{margin-bottom:18px}
+.prephero{position:relative;border-radius:18px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;box-shadow:0 14px 34px rgba(16,60,48,.18)}
+.prephero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.prephero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,34,56,.94) 10%,rgba(20,34,56,.72) 55%,rgba(20,34,56,.52) 100%)}
+.prepover{position:relative;z-index:2;padding:20px 18px 18px;color:#F8F4E9;width:100%}
+.prepover h2{margin:4px 0 6px;font-size:1.32rem;line-height:1.4;color:#F8F4E9}
+.prepsub{margin:0;font-size:.86em;line-height:1.6;color:rgba(248,244,233,.86)}
+.prepcd{display:flex;gap:8px;margin:14px 0 6px}
+.prepcd span{flex:1;background:rgba(248,244,233,.14);border:1px solid rgba(213,183,124,.35);border-radius:12px;padding:8px 4px;text-align:center}
+.prepcd b{display:block;font-size:1.25rem;color:#D5B77C;font-variant-numeric:tabular-nums}
+.prepcd small{font-size:.7rem;color:rgba(248,244,233,.8)}
+.prepcd.big span{background:rgba(16,60,48,.06);border-color:rgba(16,60,48,.18)}
+.prepcd.big b{color:#103C30;font-size:1.6rem}
+.prepcd.big small{color:#6b6b6b}
+.prepnote{margin:2px 0 0;font-size:.72em;color:rgba(248,244,233,.7)}
+.preptoday{margin-top:14px}
+.prepchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prepchip{border:1.5px solid rgba(16,60,48,.18);background:#fff;border-radius:999px;padding:8px 13px;font-family:inherit;font-size:.84em;color:#103C30;cursor:pointer}
+.prepchip.on{background:#103C30;color:#F8F4E9;border-color:#103C30}
+.prepstep{margin-top:14px;border-right:4px solid #D5B77C}
+.prepsteptext{margin:6px 0 0;font-size:1rem;line-height:1.8}
+.preprow{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;border:1px solid rgba(16,60,48,.14);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-family:inherit;font-size:.92em;color:inherit;cursor:pointer}
+.preprow.on{background:rgba(16,60,48,.06);border-color:rgba(16,60,48,.3)}
+.prepbox{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(16,60,48,.3);display:grid;place-items:center;font-size:.8em;color:#103C30;flex:0 0 auto}
+.preprow.on .prepbox{background:#103C30;color:#F8F4E9;border-color:#103C30}
+.preplinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.preplinks a{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;background:rgba(16,60,48,.05);border:1px solid rgba(16,60,48,.12);text-decoration:none;color:inherit;font-size:.88em}
