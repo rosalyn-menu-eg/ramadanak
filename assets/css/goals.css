@@ -1,0 +1,34 @@
+/* أهدافي + دعواتي + التنبيهات */
+.personal{padding:20px 16px 36px;max-width:720px;margin:0 auto}
+.ptitle{font-size:1.5rem;margin:0 0 6px}
+.psub{margin:0 0 16px;font-size:.92em;line-height:1.8}
+.pform{margin:0}
+.plabel{display:block;font-size:.85em;margin-bottom:8px;color:#4a5c54}
+.prow{display:flex;gap:8px;align-items:center}
+.prow input{flex:1;min-width:0;font:inherit;font-size:.95em;padding:11px 12px;border-radius:12px;border:1px solid rgba(16,60,48,.18);background:#fff;color:#103C30}
+.phints{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.phint{font:inherit;font-size:.8em;border:1px dashed rgba(16,60,48,.25);background:transparent;color:#4a5c54;padding:6px 10px;border-radius:999px;cursor:pointer}
+.phead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.phead h2{font-size:1.02rem;margin:0}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pitem{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(16,60,48,.12);border-radius:14px;background:#fff}
+.pitem.on{background:rgba(16,60,48,.05)}
+.pitem.on .ptext{text-decoration:line-through;color:#6b7a72}
+.pcheck{width:28px;height:28px;flex:0 0 auto;border-radius:9px;border:1.5px solid rgba(16,60,48,.35);background:#fff;color:#103C30;font-size:.9em;cursor:pointer;display:grid;place-items:center}
+.pitem.on .pcheck{background:#103C30;border-color:#103C30;color:#fff}
+.ptext{flex:1;font-size:.95em;line-height:1.7}
+.pdel{flex:0 0 auto;border:0;background:transparent;color:#a08f7a;font-size:1rem;cursor:pointer;padding:6px}
+.pempty{padding:18px 8px;text-align:center;color:#6b7a72;font-size:.9em}
+.pnote{margin:12px 0 0;font-size:.78em;color:#6b7a72;display:flex;gap:6px;align-items:flex-start;line-height:1.7}
+.pnote a{color:#103C30}
+.pnote-card{background:rgba(213,183,124,.14);border:1px solid rgba(213,183,124,.4)}
+.premitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(16,60,48,.08)}
+.premtext{flex:1;display:flex;flex-direction:column;gap:2px}
+.premtext b{font-size:.95em}
+.premtext small{font-size:.78em}
+.premtime{font:inherit;font-size:.88em;padding:7px 8px;border-radius:10px;border:1px solid rgba(16,60,48,.18);background:#fff;color:#103C30}
+.pswitch{width:46px;height:28px;border-radius:999px;border:0;background:rgba(16,60,48,.18);position:relative;cursor:pointer;flex:0 0 auto}
+.pswitch span{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s}
+.pswitch.on{background:#103C30}
+.pswitch.on span{transform:translateX(-18px)}
+@media (prefers-reduced-motion:reduce){.pswitch span{transition:none}}
