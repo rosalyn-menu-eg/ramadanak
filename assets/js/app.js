@@ -47,6 +47,8 @@ const ALL = [
   { id: 'settings', t: 'الإعدادات', i: 'gear', tab: 'more' },
 ];
 
+const APP_VERSION = 'v15';
+
 let view = 'home';
 let dayOffset = 0;
 
@@ -224,11 +226,18 @@ function renderMore(root) {
     </div>
     <div class="card pad" style="margin-top:16px">
       <h2 style="font-size:1.02rem;margin-bottom:6px">عن رمضانك</h2>
-      <p class="sub" style="margin:0;font-size:.88em">نسخة MVP — المرحلة الأولى. مفيش ذكاء اصطناعي شغّال، ولا حسابات، ولا سيرفر. بياناتك على جهازك.</p>
+      <p class="sub" style="margin:0 0 8px;font-size:.88em">مفيش ذكاء اصطناعي شغّال، ولا حسابات، ولا سيرفر. بياناتك على جهازك.</p>
+      <p class="sub" style="margin:0;font-size:.84em">الإصدار: <b dir="ltr">${APP_VERSION}</b></p>
+      <button class="btn ghost sm" id="mUpd" style="margin-top:10px">${icon('down', 16)} تحقق من تحديث</button>
     </div>
   </div>`;
   root.querySelector('#mTheme').onclick = () => document.getElementById('themeBtn').click();
   root.querySelector('#mFont').onclick = () => document.getElementById('fontBtn').click();
+  const upd = root.querySelector('#mUpd');
+  if (upd) upd.onclick = async () => {
+    const r = await checkUpdate();
+    toast(r === 'updating' ? 'فيه تحديث — بنحدّث دلوقتي' : r === 'current' ? 'انت على أحدث نسخة ✓' : 'معرفناش نتحقق، جرّب تاني');
+  };
 }
 
 function renderSources(root) {
@@ -601,7 +610,29 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 function registerSW() {
   if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  let reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloading) return;
+    reloading = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update().catch(() => {});
+    });
+    window.__rkReg = reg;
+  }).catch(() => {});
+}
+
+export async function checkUpdate() {
+  try {
+    const reg = window.__rkReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration());
+    if (!reg) return 'none';
+    await reg.update();
+    if (reg.waiting || reg.installing) { setTimeout(() => location.reload(), 600); return 'updating'; }
+    return 'current';
+  } catch { return 'error'; }
 }
 
 export { deferred };
