@@ -1,0 +1,24 @@
+/* القبلة */
+.qdial{display:flex;justify-content:center;margin:6px 0 2px}
+.qring{position:relative;width:230px;height:230px;border-radius:50%;border:2px solid rgba(16,60,48,.22);
+  background:radial-gradient(circle at 50% 45%,#fdfaf1,#f3ecda);transition:transform .18s ease-out;display:grid;place-items:center}
+.qn,.qe,.qs,.qw{position:absolute;font-size:.72rem;color:#7b6a45;font-weight:600}
+.qn{top:8px}.qs{bottom:8px}.qe{right:10px}.qw{left:10px}
+.qneedle{position:absolute;inset:0;display:flex;justify-content:center;transition:transform .3s ease}
+.qtip{display:block;width:0;height:0;margin-top:26px;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:78px solid #103C30}
+.qring::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#D5B77C;box-shadow:0 0 0 3px #f7f1e2}
+
+/* الإمساكية */
+.imswrap{overflow-x:auto;margin-top:14px;border:1px solid rgba(16,60,48,.14);border-radius:14px;background:#fff}
+.imstbl{width:100%;border-collapse:collapse;font-size:.82rem;min-width:560px}
+.imstbl th,.imstbl td{padding:8px 6px;text-align:center;border-bottom:1px solid rgba(16,60,48,.08);white-space:nowrap}
+.imstbl th{background:rgba(16,60,48,.06);color:#103C30;font-weight:600;position:sticky;top:0}
+.imstbl tbody tr:nth-child(even){background:rgba(213,183,124,.07)}
+.imsif{background:rgba(213,183,124,.16)}
+@media print{
+  .noprint,.tabbar,.sheet,header{display:none!important}
+  body{background:#fff}
+  .imswrap{border:none;overflow:visible}
+  .imstbl{font-size:10pt;min-width:0}
+  .imstbl th{background:#eee}
+}
