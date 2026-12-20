@@ -14,6 +14,24 @@ function ensureCSS() {
   document.head.appendChild(l);
 }
 
+const STEPIMG = { heart: 'step-reflect.webp', family: 'step-connect.webp', kind: 'step-give.webp', habits: 'step-read.webp', plan: 'step-reflect.webp' };
+
+const CATS = [
+  { id: 'worship', t: 'استعد بعبادتك', d: 'صلواتك ووردك وأذكارك', img: 'cat-worship.webp', to: '#adhkar' },
+  { id: 'heart', t: 'قلب صافي', d: 'اعتذار وتسامح وصلح', img: 'cat-heart.webp', to: '#prep' },
+  { id: 'family', t: 'وصّل رحمك', d: 'أهلك وأقاربك وأصحابك', img: 'cat-family.webp', to: '#kind' },
+  { id: 'kind', t: 'الخير يبدأ من دلوقتي', d: 'مساعدة وإطعام وتطوّع', img: 'cat-kind.webp', to: '#kind' },
+  { id: 'habits', t: 'بداية جديدة', d: 'نوم ووقت وغضب وعادات', img: 'cat-habits.webp', to: '#habits' },
+  { id: 'plan', t: 'خطتك لرمضان', d: 'أهدافك ووردك ومواعيدك', img: 'cat-plan.webp', to: '#day' },
+];
+
+const STAGES = [
+  { n: '٠١', t: 'قلب صافي', d: 'مراجعة وتسامح وصلح', img: 'stage-1.webp' },
+  { n: '٠٢', t: 'عادات أفضل', d: 'صلوات وورد وأذكار', img: 'stage-2.webp' },
+  { n: '٠٣', t: 'أبواب الخير', d: 'خير وصدقة وصلة رحم', img: 'stage-3.webp' },
+  { n: '٠٤', t: 'جاهز لرمضان', d: 'جداول وأهداف ودعوات', img: 'stage-4.webp' },
+];
+
 let DATA = null;
 async function loadData() {
   if (DATA) return DATA;
@@ -95,7 +113,10 @@ export async function mountPrepHome(host, repaint) {
   host.innerHTML = `
   <section class="prep">
     <div class="prephero">
-      <img src="assets/img/hero-mobile.webp" alt="" width="900" height="1600" loading="lazy">
+      <picture>
+        <source media="(max-width:620px)" srcset="assets/img/prep/hero-mobile.webp">
+        <img src="assets/img/prep/hero-desktop.webp" alt="" width="1672" height="941" fetchpriority="high">
+      </picture>
       <div class="prepover">
         <p class="eyebrow" style="color:#D5B77C">الاستعداد لرمضان</p>
         <h2>رمضان قرب.. خلينا نستعد من دلوقتي${name}</h2>
@@ -122,6 +143,7 @@ export async function mountPrepHome(host, repaint) {
     </div>
 
     <div class="card pad prepstep">
+      <img class="prepstepimg" src="assets/img/prep/${STEPIMG[step.cat] || 'step-reflect.webp'}" alt="" width="800" height="600" loading="lazy">
       <p class="eyebrow">خطوة النهارده</p>
       <p class="prepsteptext">${esc(step.text)}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
@@ -199,6 +221,24 @@ export async function renderPrepPage(root, repaint) {
         <button class="btn sm" id="pStepDone">${st.stepDone[k] ? 'تمت ✓' : 'خلصتها'}</button>
         <button class="btn ghost sm" id="pStepOther">خطوة تانية</button>
       </div>
+    </div>
+
+    <h2 style="font-size:1.1rem;margin:20px 0 10px">أقسام الاستعداد</h2>
+    <div class="prepcats">
+      ${CATS.map((c) => `<a class="prepcat" href="${c.to}">
+        <img src="assets/img/prep/${c.img}" alt="" width="800" height="600" loading="lazy">
+        <span class="prepcatbody"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>
+      </a>`).join('')}
+    </div>
+
+    <h2 style="font-size:1.1rem;margin:22px 0 10px">رحلة الاستعداد</h2>
+    <div class="prepstages">
+      ${STAGES.map((x, i) => `<div class="prepstage">
+        <img src="assets/img/prep/${x.img}" alt="" width="800" height="600" loading="lazy">
+        <div class="prepstagenum">${x.n}</div>
+        <div class="prepstagetxt"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div>
+      </div>`).join('')}
+      <p class="sub" style="margin:6px 0 0;font-size:.76em">المراحل دي تصنيف تحفيزي للتخطيط، مش فترات محددة شرعًا — وبتتظبط على الأيام المتبقية قبل رمضان.</p>
     </div>
 
     <div class="card pad" style="margin-top:14px">
