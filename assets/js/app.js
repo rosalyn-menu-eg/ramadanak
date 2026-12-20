@@ -220,7 +220,7 @@ function renderSources(root) {
       <h2 style="font-size:1.05rem;margin-bottom:10px">إيه اللي جوه التطبيق دلوقتي</h2>
       <p class="sub" style="margin:0 0 8px;font-size:.92em">· <b style="color:var(--ink)">المواقيت</b>: محسوبة بمعادلات فلكية على جهازك، بطرق حساب معروفة (الهيئة المصرية العامة للمساحة افتراضيًا). مفيش API.</p>
       <p class="sub" style="margin:0 0 8px;font-size:.92em">· <b style="color:var(--ink)">القرآن</b>: نص عثماني كامل من <a href="https://tanzil.net" target="_blank" rel="noopener">Tanzil.net</a> (رخصة CC BY 3.0) من غير تعديل، + ٦٠٤ صفحة مصحف من صور مصحف المدينة، + تلاوات من mp3quran.net.</p>
-      <p class="sub" style="margin:0 0 8px;font-size:.92em">· <b style="color:var(--ink)">الأذكار</b>: ٣٧ ذكر منقولة حرفيًا من واجهة <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener">حصن المسلم</a>، والمرجع الحديثي مذكور للذكر اللي اتأكد مرجعه من sunnah.com. التفسير والأحاديث لسه «قيد التطوير».</p>
+      <p class="sub" style="margin:0 0 8px;font-size:.92em">· <b style="color:var(--ink)">الأذكار</b>: ٣٧ ذكر منقولة حرفيًا من واجهة <a href="https://www.hisnmuslim.com" target="_blank" rel="noopener">حصن المسلم</a>، والمرجع الحديثي مذكور للذكر اللي اتأكد مرجعه من sunnah.com. التفسير والأحاديث مش مضمّنة في النسخة دي، لأنها محتاجة مصدر متحقق ومراجعة قبل النشر.</p>
       <p class="sub" style="margin:0;font-size:.92em">· <b style="color:var(--ink)">بداية رمضان</b>: تقدير فلكي (معهد البحوث الفلكية) — التأكيد برؤية الهلال وإعلان دار الإفتاء، وتقدر تغيّر التاريخ بنفسك من الإعدادات.</p>
     </div>
     <div class="card pad" style="margin-top:16px">
@@ -255,7 +255,7 @@ async function loadCredits(root) {
       <h2 style="font-size:1.05rem;margin-bottom:8px">الصور ومصادرها</h2>
       ${(d.images || []).map((x) => `<div style="padding:8px 0;border-bottom:1px solid rgba(16,60,48,.08)">
         <p style="margin:0;font-size:.9em"><b>${esc(x.title)}</b> — ${esc(x.usage)}</p>
-        <p class="sub" style="margin:2px 0 0;font-size:.8em">تصوير/مصدر: ${esc(x.author)} · <a href="${esc(x.license_url)}" target="_blank" rel="noopener">${esc(x.license)}</a> · <a href="${esc(x.source)}" target="_blank" rel="noopener">الصفحة الأصلية</a>${x.changes ? ' · ' + esc(x.changes) : ''}</p>
+        <p class="sub" style="margin:2px 0 0;font-size:.8em">تصوير/مصدر: ${esc(x.author)} · ${x.license_url ? `<a href="${esc(x.license_url)}" target="_blank" rel="noopener">${esc(x.license)}</a>` : esc(x.license)}${x.source ? ` · <a href="${esc(x.source)}" target="_blank" rel="noopener">الصفحة الأصلية</a>` : ''}${x.changes ? ' · ' + esc(x.changes) : ''}</p>
       </div>`).join('')}
       <p class="sub" style="margin:10px 0 0;font-size:.78em">${esc(d.note || '')}</p>`;
   } catch (e) {
