@@ -11,6 +11,7 @@ import { renderPages } from './mushaf-pages.js';
 import { renderQibla, renderImsakiya } from './qibla-imsakiya.js';
 import { mountPrepHome, renderPrepPage } from './prep.js';
 import { renderLastNights, renderEid, renderKnowledge } from './season.js';
+import { renderGoals, renderDuas, renderReminders, checkReminders } from './personal.js';
 
 const NAV = [
   { id: 'home', t: 'الرئيسية', i: 'home' },
@@ -35,6 +36,9 @@ const ALL = [
   { id: 'lastnights', t: 'العشر الأواخر', i: 'moon', tab: 'home' },
   { id: 'eid', t: 'العيد', i: 'sun', tab: 'home' },
   { id: 'knowledge', t: 'مكتبة المعرفة', i: 'bulb', tab: 'more' },
+  { id: 'goals', t: 'أهدافي في رمضان', i: 'star', tab: 'home' },
+  { id: 'duas', t: 'دعواتي', i: 'heart', tab: 'home' },
+  { id: 'reminders', t: 'التنبيهات', i: 'clock', tab: 'more' },
   { id: 'qibla', t: 'القبلة', i: 'pray', tab: 'worship' },
   { id: 'imsakiya', t: 'الإمساكية', i: 'list', tab: 'worship' },
   { id: 'journey', t: 'رحلتي', i: 'tree', tab: 'more' },
@@ -138,6 +142,9 @@ function route() {
   else if (view === 'lastnights') renderLastNights(root);
   else if (view === 'eid') renderEid(root);
   else if (view === 'knowledge') renderKnowledge(root);
+  else if (view === 'goals') renderGoals(root);
+  else if (view === 'duas') renderDuas(root);
+  else if (view === 'reminders') renderReminders(root);
   else if (view === 'sources') renderSources(root);
   else if (view === 'settings') renderSettings(root);
   window.scrollTo({ top: 0 });
@@ -198,6 +205,9 @@ function renderMore(root) {
     { id: 'lastnights', t: 'العشر الأواخر', d: 'خطة الليالي الوترية', i: 'moon' },
     { id: 'eid', t: 'العيد', d: 'قايمة العيد وملخص رحلتك', i: 'sun' },
     { id: 'knowledge', t: 'مكتبة المعرفة', d: 'نصائح عملية وعادات', i: 'bulb' },
+    { id: 'goals', t: 'أهدافي في رمضان', d: 'اكتب أهدافك وارجع علّم عليها', i: 'star' },
+    { id: 'duas', t: 'دعواتي', d: 'قايمة دعواتك الخاصة', i: 'heart' },
+    { id: 'reminders', t: 'التنبيهات', d: 'مواعيد التذكير', i: 'clock' },
     { id: 'journey', t: 'رحلتي', d: 'شجرتك وإحصاءاتك', i: 'tree' },
     { id: 'sources', t: 'المصادر والتحقق', d: 'كل محتوى ديني ومصدره', i: 'eye' },
     { id: 'settings', t: 'الإعدادات', d: 'المدينة، المواقيت، البيانات', i: 'gear' },
@@ -383,6 +393,7 @@ function renderToday(root) {
 }
 
 function tick() {
+  checkReminders();
   if (view === 'today') renderToday(document.getElementById('views'));
 }
 
