@@ -2,6 +2,7 @@
 import * as S from './store.js';
 import { icon } from './icons.js';
 import { esc, toast } from './ui.js';
+import { mountReconcile } from './reconcile.js';
 
 const PK = 'ramadanak.prep.v1';
 const BN = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
@@ -241,6 +242,8 @@ export async function renderPrepPage(root, repaint) {
       <p class="sub" style="margin:6px 0 0;font-size:.76em">المراحل دي تصنيف تحفيزي للتخطيط، مش فترات محددة شرعًا — وبتتظبط على الأيام المتبقية قبل رمضان.</p>
     </div>
 
+    <div id="prepRec" style="margin-top:16px"></div>
+
     <div class="card pad" style="margin-top:14px">
       <h2 style="font-size:1.05rem;margin:0 0 8px">روابط سريعة</h2>
       <div class="preplinks">
@@ -265,6 +268,7 @@ export async function renderPrepPage(root, repaint) {
     };
   });
   root.querySelector('#pStepDone').onclick = () => { const s2 = readState(); s2.stepDone[k] = true; saveState(s2); toast('خطوة حلوة 🤍'); repaint(); };
+  mountReconcile(root.querySelector('#prepRec'));
   root.querySelector('#pStepOther').onclick = () => {
     const s2 = readState(); const cur = stepOfDay(d).id;
     const idx = d.actions.findIndex((a) => a.id === cur);
