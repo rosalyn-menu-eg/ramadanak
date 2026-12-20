@@ -22,8 +22,10 @@
 .pnote{margin:12px 0 0;font-size:.78em;color:#6b7a72;display:flex;gap:6px;align-items:flex-start;line-height:1.7}
 .pnote a{color:#103C30}
 .pnote-card{background:rgba(213,183,124,.14);border:1px solid rgba(213,183,124,.4)}
-.premitem{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(16,60,48,.08)}
-.premtext{flex:1;display:flex;flex-direction:column;gap:2px}
+.premitem{display:grid;grid-template-columns:1fr auto;grid-template-areas:"txt txt" "time sw";gap:8px 10px;padding:12px 0;border-bottom:1px solid rgba(16,60,48,.08);align-items:center}
+.premtext{grid-area:txt;display:flex;flex-direction:column;gap:2px;min-width:0}
+.premtime{grid-area:time;justify-self:start;min-width:120px}
+.pswitch{grid-area:sw;justify-self:end}
 .premtext b{font-size:.95em}
 .premtext small{font-size:.78em}
 .premtime{font:inherit;font-size:.88em;padding:7px 8px;border-radius:10px;border:1px solid rgba(16,60,48,.18);background:#fff;color:#103C30}
