@@ -24,7 +24,17 @@ function bySurah(n) {
 const BN = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 function ar(n) { return String(n).split('').map((c) => BN[+c] || c).join(''); }
 
+function ensureCSS() {
+  if (document.getElementById('readerCSS')) return;
+  const l = document.createElement('link');
+  l.id = 'readerCSS';
+  l.rel = 'stylesheet';
+  l.href = 'assets/css/reader.css';
+  document.head.appendChild(l);
+}
+
 export async function mountReader(root, repaint) {
+  ensureCSS();
   const s = S.get();
   if (!s.quran.marks) s.quran.marks = [];
   if (!s.quran.font) s.quran.font = 26;
