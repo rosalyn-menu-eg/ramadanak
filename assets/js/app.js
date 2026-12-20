@@ -9,6 +9,7 @@ import * as V from './views2.js';
 import { renderAdhkar, renderTasbih } from './adhkar.js';
 import { renderPages } from './mushaf-pages.js';
 import { renderQibla, renderImsakiya } from './qibla-imsakiya.js';
+import { mountPrepHome, renderPrepPage } from './prep.js';
 
 const NAV = [
   { id: 'home', t: 'الرئيسية', i: 'home' },
@@ -29,6 +30,7 @@ const ALL = [
   { id: 'letter', t: 'رسالة لنفسك', i: 'lock', tab: 'worship' },
   { id: 'adhkar', t: 'الأذكار', i: 'pray', tab: 'worship' },
   { id: 'tasbih', t: 'المسبحة', i: 'heart', tab: 'worship' },
+  { id: 'prep', t: 'الاستعداد لرمضان', i: 'moon', tab: 'home' },
   { id: 'qibla', t: 'القبلة', i: 'pray', tab: 'worship' },
   { id: 'imsakiya', t: 'الإمساكية', i: 'list', tab: 'worship' },
   { id: 'journey', t: 'رحلتي', i: 'tree', tab: 'more' },
@@ -124,6 +126,7 @@ function route() {
   else if (view === 'letter') V.renderLetter(root, repaint);
   else if (view === 'adhkar') renderAdhkar(root, repaint);
   else if (view === 'tasbih') renderTasbih(root, repaint);
+  else if (view === 'prep') renderPrepPage(root, repaint);
   else if (view === 'qibla') renderQibla(root, repaint);
   else if (view === 'imsakiya') renderImsakiya(root, repaint);
   else if (view === 'journey') V.renderJourney(root, repaint);
@@ -302,6 +305,7 @@ function renderToday(root) {
   </div>
 
   <div class="wrap" style="margin-top:16px">
+    <div id="prepHost"></div>
     <div class="card countcard">
       <div>
         <p class="eyebrow">الصلاة الجاية</p>
@@ -359,6 +363,9 @@ function renderToday(root) {
       </div>
     </div>
   </div>`;
+
+  const ph = root.querySelector('#prepHost');
+  if (ph) mountPrepHome(ph, repaint);
 
   const dn = root.querySelector('#doneNext');
   if (dn) dn.onclick = () => { S.toggleTask(k, next.id); toast('تسجّل. كمل كده 🌿'); route(); };
