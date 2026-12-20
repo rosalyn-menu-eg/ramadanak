@@ -120,9 +120,10 @@ export function renderQuran(root, repaint) {
     </div>
 
     <div class="card pad" style="margin-top:16px">
-      <p class="eyebrow">قيد التطوير</p>
-      <h2 style="font-size:1.05rem;margin:4px 0 6px">التفسير والصوتيات</h2>
-      <p class="sub" style="margin:0;font-size:.9em">التلاوات والتفسير محتاجين ترخيص ومصدر متحقق. مش هنحط زرار تشغيل وهو مش متوصل.</p>
+      <p class="eyebrow">التلاوة والتفسير</p>
+      <h2 style="font-size:1.05rem;margin:4px 0 6px">التلاوة جوه التطبيق</h2>
+      <p class="sub" style="margin:0 0 10px;font-size:.9em">أربع تلاوات كاملة في وضع القراءة: مشاري العفاسي، عبد الباسط عبد الصمد، محمود الحصري، أبو بكر الشاطري. أما التفسير فمش مضمّن — محتاج مصدر متحقق ومراجعة، ومش بنكتبه من عندنا.</p>
+      <button class="btn sm" id="goAudio">${icon('quran', 16)} افتح التلاوة</button>
     </div>
   </div>`;
 
@@ -140,6 +141,8 @@ export function renderQuran(root, repaint) {
   if (cu) cu.onchange = () => { S.get().quran.custom = Math.max(1, Number(cu.value) || 4); S.save(); repaint(); };
   const gr = root.querySelector('#goRead');
   if (gr) gr.onclick = () => { S.get().flags.mushafMode = 'read'; S.save(); repaint(); };
+  const ga = root.querySelector('#goAudio');
+  if (ga) ga.onclick = () => { S.get().flags.mushafMode = 'read'; S.save(); repaint(); };
   root.querySelectorAll('[data-day]').forEach((b) => (b.onclick = () => {
     const dk = b.dataset.day;
     openSheet(`<h2>${S.gregorianLabel(dk)}</h2><p class="sub">${S.hijriLabel(dk)}</p>
