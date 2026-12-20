@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-20",
+ "note": "الصور الحقيقية المستخدمة في التطبيق ومصدرها وترخيصها. أي صورة مش مذكورة هنا هي من باك صور المستخدم.",
+ "images": [
+  {
+   "file": "assets/img/hero-desktop.webp",
+   "usage": "صفحة الترحيب — سطح المكتب",
+   "title": "Jame Mosque at sunset (مسجد الجامع، أصفهان)",
+   "author": "Nariman9782",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Jame_Mosque_at_sunset.jpg",
+   "changes": "قص وتصغير"
+  },
+  {
+   "file": "assets/img/hero-mobile.webp",
+   "usage": "صفحة الترحيب — موبايل",
+   "title": "Jame Mosque at sunset (مسجد الجامع، أصفهان)",
+   "author": "Nariman9782",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Jame_Mosque_at_sunset.jpg",
+   "changes": "قص عمودي وتصغير"
+  },
+  {
+   "file": "assets/img/mushaf-closed.webp",
+   "usage": "كارت الورد في تاب المصحف",
+   "title": "مصحف مقفول على حامل خشبي",
+   "author": "صورة من باك المستخدم",
+   "license": "مستخدمة بطلب صاحب التطبيق",
+   "license_url": "",
+   "source": "",
+   "changes": "تصغير"
+  }
+ ]
+}
