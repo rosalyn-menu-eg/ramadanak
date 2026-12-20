@@ -55,3 +55,9 @@
 .rectext{margin:0 0 10px;font-size:.95em;line-height:1.9}
 .recrow{display:flex;gap:8px;flex-wrap:wrap}
 .recinput{width:100%;font:inherit;font-size:.95em;line-height:1.9;padding:10px;border-radius:12px;border:1px solid rgba(16,60,48,.2);margin-bottom:10px;resize:vertical;background:#fff;color:var(--ink)}
+
+/* أقسام الاستعداد */
+.prepcat{font:inherit;text-align:right;cursor:pointer;border:0;padding:0;background:none;display:block;width:100%}
+.sec h2{margin:0}
+.seclist{display:flex;flex-direction:column;gap:8px}
+.seclist .preprow{width:100%}
