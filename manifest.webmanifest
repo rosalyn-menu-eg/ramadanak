@@ -1,0 +1,24 @@
+{
+  "name": "رمضانك — ٣٠ يوم بداية جديدة ليك",
+  "short_name": "رمضانك",
+  "description": "رفيقك في رمضان: بلانر يومي على مواقيت الصلاة، خطة قرآن، عادات، بنك خير، وتأمل يومي. بياناتك على جهازك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F8F4E9",
+  "theme_color": "#103C30",
+  "categories": ["lifestyle", "productivity", "health"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "النهارده", "url": "./app.html#today" },
+    { "name": "البلانر", "url": "./app.html#planner" },
+    { "name": "القرآن", "url": "./app.html#quran" }
+  ]
+}
