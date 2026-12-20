@@ -2,7 +2,7 @@
 .prep{margin-bottom:18px}
 .prephero{position:relative;border-radius:18px;overflow:hidden;min-height:330px;display:flex;align-items:flex-end;box-shadow:0 14px 34px rgba(16,60,48,.18)}
 .prephero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.prephero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,34,56,.94) 10%,rgba(20,34,56,.72) 55%,rgba(20,34,56,.52) 100%)}
+.prephero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,34,56,.88) 0%,rgba(20,34,56,.55) 45%,rgba(20,34,56,.18) 100%)}
 .prepover{position:relative;z-index:2;padding:20px 18px 18px;color:#F8F4E9;width:100%}
 .prepover h2{margin:4px 0 6px;font-size:1.32rem;line-height:1.4;color:#F8F4E9}
 .prepsub{margin:0;font-size:.86em;line-height:1.6;color:rgba(248,244,233,.86)}
@@ -26,3 +26,22 @@
 .preprow.on .prepbox{background:#103C30;color:#F8F4E9;border-color:#103C30}
 .preplinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .preplinks a{display:flex;align-items:center;gap:8px;padding:11px 12px;border-radius:12px;background:rgba(16,60,48,.05);border:1px solid rgba(16,60,48,.12);text-decoration:none;color:inherit;font-size:.88em}
+
+/* صور الباك البصري */
+.prephero picture{position:absolute;inset:0}
+.prephero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.prepstepimg{display:block;width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.prepcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.prepcat{position:relative;display:block;border-radius:14px;overflow:hidden;text-decoration:none;color:#F8F4E9;box-shadow:0 8px 20px rgba(16,60,48,.12)}
+.prepcat img{display:block;width:100%;height:130px;object-fit:cover}
+.prepcat::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,34,56,.9) 10%,rgba(20,34,56,.25) 60%,rgba(20,34,56,0) 100%)}
+.prepcatbody{position:absolute;inset-inline:12px;bottom:10px;z-index:2;display:block}
+.prepcatbody b{display:block;font-size:.95rem}
+.prepcatbody small{font-size:.75rem;color:rgba(248,244,233,.82)}
+.prepstages{position:relative;padding-inline-start:14px}
+.prepstage{position:relative;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid rgba(16,60,48,.12);border-radius:14px;padding:8px;margin-bottom:10px}
+.prepstage::before{content:'';position:absolute;inset-inline-start:-9px;top:50%;width:8px;height:8px;border-radius:50%;background:#D5B77C;transform:translateY(-50%)}
+.prepstage img{width:76px;height:62px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.prepstagenum{font-size:.8rem;color:#8a7a56;font-weight:700}
+.prepstagetxt b{display:block;font-size:.95rem}
+.prepstagetxt small{font-size:.76rem;color:#6b6b6b}
