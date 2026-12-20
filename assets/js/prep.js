@@ -1,7 +1,7 @@
 // الاستعداد لرمضان — قسم الرئيسية + صفحة الاستعداد. بيانات ثابتة من JSON، والتقدم على الجهاز.
 import * as S from './store.js';
 import { icon } from './icons.js';
-import { esc, toast } from './ui.js';
+import { esc, toast, openSheet, closeSheet } from './ui.js';
 import { mountReconcile } from './reconcile.js';
 
 const PK = 'ramadanak.prep.v1';
@@ -18,12 +18,19 @@ function ensureCSS() {
 const STEPIMG = { heart: 'step-reflect.webp', family: 'step-connect.webp', kind: 'step-give.webp', habits: 'step-read.webp', plan: 'step-reflect.webp' };
 
 const CATS = [
-  { id: 'worship', t: 'استعد بعبادتك', d: 'صلواتك ووردك وأذكارك', img: 'cat-worship.webp', to: '#adhkar' },
-  { id: 'heart', t: 'قلب صافي', d: 'اعتذار وتسامح وصلح', img: 'cat-heart.webp', to: '#prep' },
-  { id: 'family', t: 'وصّل رحمك', d: 'أهلك وأقاربك وأصحابك', img: 'cat-family.webp', to: '#kind' },
-  { id: 'kind', t: 'الخير يبدأ من دلوقتي', d: 'مساعدة وإطعام وتطوّع', img: 'cat-kind.webp', to: '#kind' },
-  { id: 'habits', t: 'بداية جديدة', d: 'نوم ووقت وغضب وعادات', img: 'cat-habits.webp', to: '#habits' },
-  { id: 'plan', t: 'خطتك لرمضان', d: 'أهدافك ووردك ومواعيدك', img: 'cat-plan.webp', to: '#day' },
+  { id: 'worship', t: 'استعد بعبادتك', d: 'صلواتك ووردك وأذكارك', img: 'cat-worship.webp', to: '#adhkar',
+    intro: 'قبل رمضان، جرّب تظبط الصلوات الخمس وورد صغير ثابت. الأهم إنه يكمل، مش إنه يكون كبير.',
+    items: ['صلاة الفجر في وقتها', 'ورد قرآن يومي — حتى لو صفحة', 'أذكار الصباح', 'أذكار المساء', 'صلاة الوتر قبل النوم', 'دعاء قبل الفطار'] },
+  { id: 'heart', t: 'قلب صافي', d: 'اعتذار وتسامح وصلح', img: 'cat-heart.webp', to: '#prep',
+    intro: 'رمضان فرصة تسيب اللي في نفسك. مش لازم تواجه كل حد، بس ابدأ بحاجة واحدة صغيرة.' },
+  { id: 'family', t: 'وصّل رحمك', d: 'أهلك وأقاربك وأصحابك', img: 'cat-family.webp', to: '#kind',
+    intro: 'الرحم بيتوصل بمكالمة أو زيارة أو حتى رسالة. اختار حد واحد النهارده.' },
+  { id: 'kind', t: 'الخير يبدأ من دلوقتي', d: 'مساعدة وإطعام وتطوّع', img: 'cat-kind.webp', to: '#kind',
+    intro: 'الخير مش لازم فلوس. وقتك وأدبك ومساعدتك لحاجة بسيطة كل ده خير.' },
+  { id: 'habits', t: 'بداية جديدة', d: 'نوم ووقت وغضب وعادات', img: 'cat-habits.webp', to: '#habits',
+    intro: 'لو عايز تصوم براحة، ابدأ تظبط النوم والموبايل والغضب قبل رمضان بأسبوعين.' },
+  { id: 'plan', t: 'خطتك لرمضان', d: 'أهدافك ووردك ومواعيدك', img: 'cat-plan.webp', to: '#day',
+    intro: 'خطة بسيطة تكمل أحسن من خطة كبيرة توقف. حدد وردك وهدفك ومواعيدك.' },
 ];
 
 const STAGES = [
@@ -226,10 +233,10 @@ export async function renderPrepPage(root, repaint) {
 
     <h2 style="font-size:1.1rem;margin:20px 0 10px">أقسام الاستعداد</h2>
     <div class="prepcats">
-      ${CATS.map((c) => `<a class="prepcat" href="${c.to}">
+      ${CATS.map((c) => `<button type="button" class="prepcat" data-sec-open="${c.id}">
         <img src="assets/img/prep/${c.img}" alt="" width="800" height="600" loading="lazy">
         <span class="prepcatbody"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>
-      </a>`).join('')}
+      </button>`).join('')}
     </div>
 
     <h2 style="font-size:1.1rem;margin:22px 0 10px">رحلة الاستعداد</h2>
@@ -269,10 +276,55 @@ export async function renderPrepPage(root, repaint) {
   });
   root.querySelector('#pStepDone').onclick = () => { const s2 = readState(); s2.stepDone[k] = true; saveState(s2); toast('خطوة حلوة 🤍'); repaint(); };
   mountReconcile(root.querySelector('#prepRec'));
+  root.querySelectorAll('[data-sec-open]').forEach((b) => { b.onclick = () => openSection(b.dataset.secOpen, d, repaint); });
   root.querySelector('#pStepOther').onclick = () => {
     const s2 = readState(); const cur = stepOfDay(d).id;
     const idx = d.actions.findIndex((a) => a.id === cur);
     s2.stepPick[k] = d.actions[(idx + 1 + Math.floor(Math.random() * 3)) % d.actions.length].id;
     saveState(s2); repaint();
   };
+}
+
+
+// قسم كامل: يفتح شيت فيه شرح القسم + بنود قابلة للتسجيل
+function openSection(catId, d, repaint) {
+  const c = CATS.find((x) => x.id === catId);
+  if (!c) return;
+  const k = S.dateKey();
+  const st = readState();
+  const doneList = st.done[k] || [];
+  const items = (c.items || d.actions.filter((a) => a.cat === catId).map((a) => a.text)).map((t, i) => ({ id: catId + '-sec-' + i, t }));
+  const isDone = (id) => doneList.includes(id);
+
+  openSheet(`
+    <div class="sec">
+      <p class="eyebrow">الاستعداد لرمضان</p>
+      <h2 style="font-size:1.15rem;margin:4px 0 8px">${esc(c.t)}</h2>
+      <p class="sub" style="margin:0 0 14px;font-size:.9em">${esc(c.intro || c.d)}</p>
+      <div class="seclist">
+        ${items.map((it) => `<button class="preprow ${isDone(it.id) ? 'on' : ''}" data-sec-item="${it.id}">
+          <span class="prepbox">${isDone(it.id) ? '✓' : ''}</span><span>${esc(it.t)}</span></button>`).join('')}
+      </div>
+      <p class="sub" style="margin:12px 0 0;font-size:.76em">${icon('lock', 14)} اللي بتعلّمه محفوظ على جهازك بس، ومفيش أي تقييم لمستوى إيمانك.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        ${catId === 'heart' ? '<button class="btn sm" data-go-rec>رسايل الصلح</button>' : ''}
+        <a class="btn ghost sm" href="${c.to}" data-close-sec>${esc(c.to === '#prep' ? 'ارجع للاستعداد' : 'افتح القسم المرتبط')}</a>
+      </div>
+    </div>`, (pnl) => {
+    pnl.querySelectorAll('[data-sec-item]').forEach((b) => {
+      b.onclick = () => {
+        const s2 = readState();
+        const set = new Set(s2.done[k] || []);
+        if (set.has(b.dataset.secItem)) set.delete(b.dataset.secItem); else set.add(b.dataset.secItem);
+        s2.done[k] = [...set]; saveState(s2);
+        const on = set.has(b.dataset.secItem);
+        b.classList.toggle('on', on);
+        b.querySelector('.prepbox').textContent = on ? '✓' : '';
+        if (repaint) repaint();
+      };
+    });
+    const gr = pnl.querySelector('[data-go-rec]');
+    if (gr) gr.onclick = () => { closeSheet(); const el = document.getElementById('prepRec'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    pnl.querySelectorAll('[data-close-sec]').forEach((a) => { a.onclick = () => closeSheet(); });
+  });
 }
