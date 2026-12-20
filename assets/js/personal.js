@@ -156,7 +156,7 @@ export function renderReminders(root) {
 
       <div class="card pad pnote-card">
         <p style="margin:0 0 6px;font-weight:600">${icon('bulb', 16)} الحقيقة بصراحة</p>
-        <p class="sub" style="margin:0;font-size:.88em">التنبيهات دي **جوه التطبيق**، وبالnotification المحلية لو سمحت للمتصفح. يعني بتشتغل وانت فاتح التطبيق أو في تاب مفتوح. مفيش إشعار بيوصلك والتطبيق مقفول — ده محتاج سيرفر push، وإحنا مفيش عندنا سيرفر ولا حسابات، ومش هنوعدك بحاجة مش شغالة.</p>
+        <p class="sub" style="margin:0;font-size:.88em">التنبيهات دي <b>جوه التطبيق</b>، وبالnotification المحلية لو سمحت للمتصفح. يعني بتشتغل وانت فاتح التطبيق أو في تاب مفتوح. مفيش إشعار بيوصلك والتطبيق مقفول — ده محتاج سيرفر push، وإحنا مفيش عندنا سيرفر ولا حسابات، ومش هنوعدك بحاجة مش شغالة.</p>
       </div>
 
       <div class="card pad" style="margin-top:14px">
