@@ -58,7 +58,7 @@ export function card(item) {
 
 export function emptyState(type) {
   return `<div class="card pad" style="text-align:center">
-    <p style="margin:0 0 6px;font-weight:600">${CONTENT_TYPES[type] || 'المحتوى'} — قيد التطوير</p>
+    <p style="margin:0 0 6px;font-weight:600">${CONTENT_TYPES[type] || 'المحتوى'} لسه مش مضمّن</p>
     <p class="sub" style="margin:0;font-size:.9em">لسه مفيش ${CONTENT_TYPES[type] || 'محتوى'} متحقق ومصدره موثّق مضمّن في النسخة دي. مش بنكتب أي نص ديني من عندنا، وبنستنى مصدر مرخّص ومراجعة قبل النشر.</p>
   </div>`;
 }
