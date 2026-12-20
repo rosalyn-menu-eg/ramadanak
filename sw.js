@@ -1,5 +1,5 @@
 /* رمضانك — service worker: shell + offline */
-const V = 'ramadanak-v10';
+const V = 'ramadanak-v11';
 const SHELL = [
   './',
   './app.html',
