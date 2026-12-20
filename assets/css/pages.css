@@ -1,0 +1,8 @@
+/* صفحات المصحف */
+.pagewrap{max-width:720px;padding-top:16px}
+.pagehead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pageimg{background:#fff;border:1px solid rgba(16,60,48,.14);border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(16,60,48,.10)}
+.pageimg img{display:block;width:100%;height:auto;object-fit:contain;background:#fff}
+.pagebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pagejump{display:flex;gap:6px;align-items:center;flex:1;min-width:150px}
+.pagejump input,.pagejump select{flex:1;min-width:0;padding:9px 10px;border-radius:12px;border:1px solid rgba(16,60,48,.18);background:#fff;font-family:inherit;font-size:.88em;color:#103C30}
