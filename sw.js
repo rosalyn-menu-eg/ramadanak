@@ -1,5 +1,5 @@
 /* رمضانك — service worker: shell + offline */
-const V = 'ramadanak-v7';
+const V = 'ramadanak-v8';
 const SHELL = [
   './',
   './app.html',
@@ -17,6 +17,7 @@ const SHELL = [
   './assets/data/adhkar.json',
   './assets/css/adhkar.css',
   './assets/css/pages.css',
+  './assets/css/cards.css',
   './assets/js/adhkar.js',
   './assets/js/onboard.js',
   './assets/js/store.js',
@@ -25,6 +26,7 @@ const SHELL = [
   './assets/js/icons.js',
   './assets/js/ui.js',
   './assets/js/content.js',
+  './assets/img/mushaf-page.webp',
   './assets/icons/favicon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
