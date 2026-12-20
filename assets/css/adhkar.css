@@ -1,0 +1,14 @@
+/* الأذكار والمسبحة */
+.adhsec{margin-top:6px}
+.adhitem{margin-bottom:10px;transition:background .2s,border-color .2s}
+.adhitem.is-done{background:rgba(16,60,48,.06);border-color:rgba(16,60,48,.28)}
+.adhx{margin:0 0 10px;font-size:1.02em;line-height:2;font-family:'El Messiri','IBM Plex Sans Arabic',system-ui,sans-serif}
+.adhfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.adhrep{font-size:.8em;color:#8a7a56;background:rgba(213,183,124,.18);padding:3px 9px;border-radius:999px}
+.adhbar{height:8px;border-radius:999px;background:rgba(16,60,48,.12);overflow:hidden}
+.adhbar span{display:block;height:100%;background:linear-gradient(90deg,#103C30,#2c6b57);border-radius:999px;transition:width .25s}
+.tascard{padding:22px 16px}
+.taszk{font-family:'El Messiri','IBM Plex Sans Arabic',system-ui,sans-serif;font-size:1.15em;line-height:1.9;margin:0 0 16px;color:#103C30}
+.tasbtn{width:172px;height:172px;border-radius:50%;border:2px solid rgba(213,183,124,.75);background:radial-gradient(circle at 50% 35%,#fdfaf1,#f2ead6);color:#103C30;font-size:3.1rem;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 10px 26px rgba(16,60,48,.14);transition:transform .08s}
+.tasbtn:active{transform:scale(.96)}
+.adhref{margin:0 0 8px;font-size:.76em;color:#7b6a45;background:rgba(213,183,124,.14);display:inline-block;padding:2px 8px;border-radius:8px}
